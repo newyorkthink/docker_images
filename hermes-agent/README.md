@@ -279,7 +279,7 @@ Remmina 的设置按连接条目分别保存；Windows 虚拟机条目有声音�
 | Hermes Desktop 按键录音 | Desktop 客户端麦克风 → `/api/audio/transcribe` → 后端 STT | 镜像已安装 `faster-whisper==1.2.1`；不依赖 Wake word 的 PortAudio 输入流 |
 | Wake word（`hey hermes`） | Python 后端 `sounddevice` → PortAudio 输入设备 | 镜像已安装上游当前默认的 `pyopen-wakeword==1.1.0` 和 `libportaudio2`；热词模型是镜像内的 `hey_hermes.tflite`。后端进程仍必须实际看得到可用麦克风输入 |
 
-按键录音的 `faster-whisper` 依赖 CPU 版 `onnxruntime==1.29.0`，不是 `onnxruntime-gpu`。Wake word 已不再走 ONNX：上游默认引擎是 pyopen-wakeword 自带的 TFLite，共享特征模型在 wheel 里，热词模型是 `/opt/hermes/tools/wakewords/hey_hermes.tflite`。Compose 透传 NVIDIA GPU 不会把这两条链路切到 CUDA；宿主机上的少量 NVIDIA 占用也不能据此归因于 Wake word。
+按键录音的 `faster-whisper` 依赖 CPU 版 `onnxruntime==1.29.0`，不是 `onnxruntime-gpu`。Wake word 已不再走 ONNX：上游默认引擎是 pyopen-wakeword 自带的 TFLite，共享特征模型在 wheel 里，热词模型是 `/opt/hermes/speech/wake_word/wakewords/hey_hermes.tflite`。Compose 透传 NVIDIA GPU 不会把这两条链路切到 CUDA；宿主机上的少量 NVIDIA 占用也不能据此归因于 Wake word。
 
 后台提示：
 
